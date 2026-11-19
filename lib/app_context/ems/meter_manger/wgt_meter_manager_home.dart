@@ -14,7 +14,7 @@ import 'package:buff_helper/pag_helper/wgt/ls/wgt_pag_ls.dart';
 import 'package:buff_helper/xt_ui/wdgt/info/get_error_text_prompt.dart';
 import 'package:buff_helper/xt_ui/wdgt/wgt_pag_wait.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get_utils/src/extensions/context_extensions.dart';
 import 'package:provider/provider.dart';
 

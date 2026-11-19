@@ -17,7 +17,7 @@ import 'package:buff_helper/pagrid_helper/user_helper/pg_forgot_password.dart';
 import 'package:buff_helper/pagrid_helper/user_helper/pg_reset_password.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pag_ems_tp/app_config.dart';
