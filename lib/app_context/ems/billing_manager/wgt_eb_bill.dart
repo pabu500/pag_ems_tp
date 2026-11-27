@@ -6,6 +6,7 @@ import 'package:buff_helper/pag_helper/model/ems/mdl_pag_tenant.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
+
 import 'dart:html' as html;
 
 import 'package:path_provider/path_provider.dart';
@@ -53,9 +54,7 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       _ebTenantList = [];
     }
 
-    final Map<String, dynamic> body = {
-      'user_id': 'admin',
-    };
+    final Map<String, dynamic> body = {'user_id': 'admin'};
 
     var response;
 
@@ -63,9 +62,7 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       response = await http.post(
         Uri.parse(baseUrl + tenantListEndpoint),
         body: jsonEncode(body),
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: {'Content-Type': 'application/json'},
       );
     } catch (e) {
       if (kDebugMode) {
@@ -108,17 +105,13 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
     pdfList = [];
     var url = baseUrl + fileListEndpoint;
 
-    final Map<String, dynamic> body = {
-      'tenant_id': tenantId,
-    };
+    final Map<String, dynamic> body = {'tenant_id': tenantId};
 
     try {
       final response = await http.post(
         Uri.parse(url),
         body: jsonEncode(body),
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: {'Content-Type': 'application/json'},
       );
 
       if (response.statusCode == 200) {
@@ -127,8 +120,9 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
         if (!data.containsKey("files")) {
           if (kDebugMode) {
             const snackBar = SnackBar(
-                duration: Duration(milliseconds: 1000),
-                content: Text("No files found"));
+              duration: Duration(milliseconds: 1000),
+              content: Text("No files found"),
+            );
             if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(snackBar);
             }
@@ -204,8 +198,9 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       // Add files to the request
       for (var file in files) {
         if (file.type != 'application/pdf') {
-          const snackBar =
-              SnackBar(content: Text("Only PDF files are allowed"));
+          const snackBar = SnackBar(
+            content: Text("Only PDF files are allowed"),
+          );
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(snackBar);
           }
@@ -218,11 +213,13 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
         reader.onLoadEnd.listen((e) {
           final fileBytes = reader.result as Uint8List;
 
-          request.files.add(http.MultipartFile.fromBytes(
-            'files', // This key should match the backend expectation
-            fileBytes,
-            filename: file.name,
-          ));
+          request.files.add(
+            http.MultipartFile.fromBytes(
+              'files', // This key should match the backend expectation
+              fileBytes,
+              filename: file.name,
+            ),
+          );
 
           future.complete();
         });
@@ -235,9 +232,7 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       await Future.wait(futures);
 
       // Adding a map as additional data (metadata)
-      Map<String, dynamic> metadata = {
-        "file_count": files.length.toString(),
-      };
+      Map<String, dynamic> metadata = {"file_count": files.length.toString()};
 
       // Add each entry in metadata as a field
       metadata.forEach((key, value) {
@@ -255,8 +250,9 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       }
 
       if (response.statusCode == 200) {
-        Map<String, dynamic> responseBody =
-            jsonDecode(await response.stream.bytesToString());
+        Map<String, dynamic> responseBody = jsonDecode(
+          await response.stream.bytesToString(),
+        );
         String message = '';
         List<Map<String, dynamic>> dataList = [];
 
@@ -317,14 +313,11 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
     late final http.Response response;
 
     try {
-      response = await http.post(uri,
-          body: jsonEncode({
-            'filename': filename,
-            'tenant_id': tenantId,
-          }),
-          headers: {
-            'Content-Type': 'application/json',
-          });
+      response = await http.post(
+        uri,
+        body: jsonEncode({'filename': filename, 'tenant_id': tenantId}),
+        headers: {'Content-Type': 'application/json'},
+      );
     } catch (e) {
       if (kDebugMode) {
         print('Failed to download file: $e');
@@ -359,8 +352,9 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       }
 
       const snackBar = SnackBar(
-          duration: Duration(milliseconds: 1000),
-          content: Text('File downloaded successfully'));
+        duration: Duration(milliseconds: 1000),
+        content: Text('File downloaded successfully'),
+      );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
       }
@@ -410,9 +404,7 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
         response = await http.post(
           Uri.parse(url),
           body: jsonEncode(body),
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: {'Content-Type': 'application/json'},
         );
         // Refresh the list of PDFs
       } catch (e) {
@@ -435,11 +427,12 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       } else {
         String message =
             (jsonDecode(response.body) as Map<String, dynamic>)['error'] ??
-                'Failed to delete file';
+            'Failed to delete file';
 
         snackBar = SnackBar(
-            duration: const Duration(milliseconds: 1000),
-            content: Text(message));
+          duration: const Duration(milliseconds: 1000),
+          content: Text(message),
+        );
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -450,8 +443,9 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
 
     if (success > 0) {
       snackBar = SnackBar(
-          duration: const Duration(milliseconds: 2000),
-          content: Text('$success File(s) deleted successfully'));
+        duration: const Duration(milliseconds: 2000),
+        content: Text('$success File(s) deleted successfully'),
+      );
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -460,8 +454,9 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
 
     if (failure > 0) {
       snackBar = SnackBar(
-          duration: const Duration(milliseconds: 2000),
-          content: Text('$failure File(s) failed to delete'));
+        duration: const Duration(milliseconds: 2000),
+        content: Text('$failure File(s) failed to delete'),
+      );
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(snackBar);
@@ -470,12 +465,15 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
   }
 
   Future<void> _showConfirmationDialog(
-      BuildContext context, List<String> files, String tenantId) async {
+    BuildContext context,
+    List<String> files,
+    String tenantId,
+  ) async {
     String filename = files.length == 1
         ? files[0]
         : files.length == pdfList.length
-            ? 'all'
-            : '${files.length} files selected';
+        ? 'all'
+        : '${files.length} files selected';
 
     return showDialog<void>(
       context: context,
@@ -518,7 +516,8 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
       setState(() {
         _filteredEbTenantList = _ebTenantList
             .where(
-                (tenant) => tenant.toLowerCase().contains(query.toLowerCase()))
+              (tenant) => tenant.toLowerCase().contains(query.toLowerCase()),
+            )
             .toList();
       });
     });
@@ -552,61 +551,63 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
   Widget build(BuildContext context) {
     double screenHeight = MediaQuery.of(context).size.height;
     return SingleChildScrollView(
-        child: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            height: screenHeight > 120 ? screenHeight - 120 : screenHeight,
-            child: widget.tenant == null
-                ? Center(
-                    child: Text(
-                      'Please select tenant',
-                      style: TextStyle(
-                        fontSize: 21,
-                        color: Theme.of(context).hintColor.withAlpha(80),
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  )
-                : FutureBuilder(
-                    future: _getTenantListFuture,
-                    builder: (BuildContext context, AsyncSnapshot snapshot) {
-                      switch (snapshot.connectionState) {
-                        case ConnectionState.waiting:
-                          if (kDebugMode) {
-                            print('eb billing release: pulling data');
-                          }
-                          return const Center(
-                            child: CircularProgressIndicator(),
-                          );
-                        default:
-                          if (snapshot.hasError) {
-                            return Text('Error: ${snapshot.error}');
-                          } else {
-                            return completedWidget();
-                          }
+      child: SizedBox(
+        width: MediaQuery.of(context).size.width,
+        height: screenHeight > 120 ? screenHeight - 120 : screenHeight,
+        child: widget.tenant == null
+            ? Center(
+                child: Text(
+                  'Please select tenant',
+                  style: TextStyle(
+                    fontSize: 21,
+                    color: Theme.of(context).hintColor.withAlpha(80),
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              )
+            : FutureBuilder(
+                future: _getTenantListFuture,
+                builder: (BuildContext context, AsyncSnapshot snapshot) {
+                  switch (snapshot.connectionState) {
+                    case ConnectionState.waiting:
+                      if (kDebugMode) {
+                        print('eb billing release: pulling data');
                       }
-                    })));
+                      return const Center(child: CircularProgressIndicator());
+                    default:
+                      if (snapshot.hasError) {
+                        return Text('Error: ${snapshot.error}');
+                      } else {
+                        return completedWidget();
+                      }
+                  }
+                },
+              ),
+      ),
+    );
   }
 
   Widget completedWidget() {
     return Padding(
-        padding: const EdgeInsets.all(16),
-        child: Container(
-          // height: MediaQuery.of(context).size.height,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          // decoration: BoxDecoration(
-          //   border:
-          //       Border.all(color: Theme.of(context).primaryColor, width: 3),
-          //   borderRadius: BorderRadius.circular(8),
-          // ),
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            children: [
-              getBatchControlWidget(),
-              const SizedBox(height: 20),
-              getPdfListWidget(),
-            ],
-          ),
-        ));
+      padding: const EdgeInsets.all(16),
+      child: Container(
+        // height: MediaQuery.of(context).size.height,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        // decoration: BoxDecoration(
+        //   border:
+        //       Border.all(color: Theme.of(context).primaryColor, width: 3),
+        //   borderRadius: BorderRadius.circular(8),
+        // ),
+        width: MediaQuery.of(context).size.width,
+        child: Column(
+          children: [
+            getBatchControlWidget(),
+            const SizedBox(height: 20),
+            getPdfListWidget(),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget getBatchControlWidget() {
@@ -631,123 +632,131 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
 
   Widget getSearchWidget() {
     return Container(
-        child: Row(
-      children: [
-        DropdownMenu(
-          // initialSelection: widget.tenantAccountNumber,
-          initialSelection: widget.tenant?.accountNumber,
-          enabled: _isAdmin,
-          width: 200,
-          controller: _tenantController,
-          dropdownMenuEntries: _filteredEbTenantList
-              .where((tenant) => tenant
-                  .toLowerCase()
-                  .contains(_tenantController.text.toLowerCase()))
-              .map((tenant) => DropdownMenuEntry<String>(
-                    value: tenant,
-                    label: tenant,
-                  ))
-              .toList(),
-          onSelected: (String? value) {
-            _tenantController.text = value!;
-          },
-          menuStyle: MenuStyle(
-            elevation: const WidgetStatePropertyAll<double>(8.0),
-            shadowColor: WidgetStatePropertyAll<Color>(
-                Theme.of(context).colorScheme.primary),
-            backgroundColor:
-                WidgetStatePropertyAll<Color>(Theme.of(context).canvasColor),
-            surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-          ),
-          inputDecorationTheme: const InputDecorationTheme(
-            enabledBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Colors.grey,
-                width: 1,
-                style: BorderStyle.solid,
+      child: Row(
+        children: [
+          DropdownMenu(
+            // initialSelection: widget.tenantAccountNumber,
+            initialSelection: widget.tenant?.accountNumber,
+            enabled: _isAdmin,
+            width: 200,
+            controller: _tenantController,
+            dropdownMenuEntries: _filteredEbTenantList
+                .where(
+                  (tenant) => tenant.toLowerCase().contains(
+                    _tenantController.text.toLowerCase(),
+                  ),
+                )
+                .map(
+                  (tenant) =>
+                      DropdownMenuEntry<String>(value: tenant, label: tenant),
+                )
+                .toList(),
+            onSelected: (String? value) {
+              _tenantController.text = value!;
+            },
+            menuStyle: MenuStyle(
+              elevation: const WidgetStatePropertyAll<double>(8.0),
+              shadowColor: WidgetStatePropertyAll<Color>(
+                Theme.of(context).colorScheme.primary,
+              ),
+              backgroundColor: WidgetStatePropertyAll<Color>(
+                Theme.of(context).canvasColor,
+              ),
+              surfaceTintColor: const WidgetStatePropertyAll(
+                Colors.transparent,
               ),
             ),
-            focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(
-                color: Colors.blue,
-                width: 1,
-                style: BorderStyle.solid,
+            inputDecorationTheme: const InputDecorationTheme(
+              enabledBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: Colors.grey,
+                  width: 1,
+                  style: BorderStyle.solid,
+                ),
               ),
+              focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(
+                  color: Colors.blue,
+                  width: 1,
+                  style: BorderStyle.solid,
+                ),
+              ),
+              fillColor: Colors.transparent,
+              filled: true,
+              contentPadding: EdgeInsets.symmetric(horizontal: 0.0),
             ),
-            fillColor: Colors.transparent,
-            filled: true,
-            contentPadding: EdgeInsets.symmetric(horizontal: 0.0),
           ),
-        ),
-        const SizedBox(width: 18),
-        IconButton(
-          tooltip: 'Search',
-          onPressed: _tenantController.text == ''
-              ? null
-              : () async {
-                  pdfList = [];
+          const SizedBox(width: 18),
+          IconButton(
+            tooltip: 'Search',
+            onPressed: _tenantController.text == ''
+                ? null
+                : () async {
+                    pdfList = [];
 
-                  // if (_tenantController.text.isEmpty) {
-                  //   return;
-                  // }
+                    // if (_tenantController.text.isEmpty) {
+                    //   return;
+                    // }
 
-                  // if (_ebTenantList.isEmpty) {
-                  //   return;
-                  // }
+                    // if (_ebTenantList.isEmpty) {
+                    //   return;
+                    // }
 
-                  // if (!_ebTenantList.contains(_tenantController.text)) {
-                  //   return;
-                  // }
+                    // if (!_ebTenantList.contains(_tenantController.text)) {
+                    //   return;
+                    // }
 
-                  _selectedTenant = _tenantController.text;
+                    _selectedTenant = _tenantController.text;
 
-                  if (_ebTenantList.contains(_selectedTenant)) {
-                    await updatePdfList(_selectedTenant!);
-                  } else {
-                    SnackBar snackBar = const SnackBar(
-                      content: Text('Tenant does not exist'),
-                      duration: Duration(seconds: 1),
-                    );
-                    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                    setState(() {});
-                  }
+                    if (_ebTenantList.contains(_selectedTenant)) {
+                      await updatePdfList(_selectedTenant!);
+                    } else {
+                      SnackBar snackBar = const SnackBar(
+                        content: Text('Tenant does not exist'),
+                        duration: Duration(seconds: 1),
+                      );
+                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
+                      setState(() {});
+                    }
 
-                  // setState(() {});
-                },
-          icon: Icon(
-            Icons.search,
-            size: 21,
-            color: _tenantController.text == ''
-                ? Theme.of(context).hintColor
-                : Theme.of(context).colorScheme.primary,
+                    // setState(() {});
+                  },
+            icon: Icon(
+              Icons.search,
+              size: 21,
+              color: _tenantController.text == ''
+                  ? Theme.of(context).hintColor
+                  : Theme.of(context).colorScheme.primary,
+            ),
           ),
-        ),
-      ],
-    ));
+        ],
+      ),
+    );
   }
 
   Widget getActionPdfWidget() {
     return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        alignment: Alignment.centerLeft,
-        // decoration: BoxDecoration(
-        //   border: Border.all(color: Theme.of(context).primaryColor, width: 3),
-        //   borderRadius: BorderRadius.circular(8),
-        // ),
-        child: Row(
-          children: [
-            IconButton(
-              tooltip: 'Upload PDF',
-              onPressed: uploadPdf,
-              icon: Icon(
-                Icons.cloud_upload,
-                size: 21,
-                color: Theme.of(context).colorScheme.primary,
-              ),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      alignment: Alignment.centerLeft,
+      // decoration: BoxDecoration(
+      //   border: Border.all(color: Theme.of(context).primaryColor, width: 3),
+      //   borderRadius: BorderRadius.circular(8),
+      // ),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: 'Upload PDF',
+            onPressed: uploadPdf,
+            icon: Icon(
+              Icons.cloud_upload,
+              size: 21,
+              color: Theme.of(context).colorScheme.primary,
             ),
-            const SizedBox(width: 20),
-          ],
-        ));
+          ),
+          const SizedBox(width: 20),
+        ],
+      ),
+    );
   }
 
   Widget getPdfListWidget() {
@@ -761,155 +770,173 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
                   ? 450
                   : MediaQuery.of(context).size.height,
               decoration: BoxDecoration(
-                border:
-                    Border.all(color: Theme.of(context).hintColor, width: 1),
+                border: Border.all(
+                  color: Theme.of(context).hintColor,
+                  width: 1,
+                ),
                 borderRadius: BorderRadius.circular(5.0),
               ),
               child: SingleChildScrollView(
                 child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      pdfList.isNotEmpty && _isAdmin
-                          ? SizedBox(
-                              width: MediaQuery.of(context).size.width - 40,
-                              height: 30,
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 150,
-                                    child: Text(
-                                      pdfList.isEmpty ||
-                                              pdfList.every((element) =>
-                                                  !element['selected'])
-                                          ? 'No PDFs selected'
-                                          : pdfList.every((element) =>
-                                                  element['selected'])
-                                              ? 'All PDFs selected'
-                                              : '${pdfList.where((element) => element['selected']).length} PDFs selected',
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    pdfList.isNotEmpty && _isAdmin
+                        ? SizedBox(
+                            width: MediaQuery.of(context).size.width - 40,
+                            height: 30,
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  width: 150,
+                                  child: Text(
+                                    pdfList.isEmpty ||
+                                            pdfList.every(
+                                              (element) => !element['selected'],
+                                            )
+                                        ? 'No PDFs selected'
+                                        : pdfList.every(
+                                            (element) => element['selected'],
+                                          )
+                                        ? 'All PDFs selected'
+                                        : '${pdfList.where((element) => element['selected']).length} PDFs selected',
+                                  ),
+                                ),
+                                const SizedBox(width: 40),
+                                pdfList.every((element) => !element['selected'])
+                                    ? const SizedBox.shrink()
+                                    : InkWell(
+                                        onTap: () {
+                                          if (_selectedTenant == null ||
+                                              !_ebTenantList.contains(
+                                                _selectedTenant,
+                                              )) {
+                                            if (kDebugMode) {
+                                              print('tenant does not exist');
+                                            }
+                                            return;
+                                          }
+                                          //check if no pdf is selected
+                                          if (pdfList.every(
+                                            (element) => !element['selected'],
+                                          )) {
+                                            return;
+                                          }
+                                          if (pdfList.every(
+                                            (element) => element['selected'],
+                                          )) {
+                                            _showConfirmationDialog(
+                                              context,
+                                              pdfList
+                                                  .map(
+                                                    (e) =>
+                                                        e['filename'] as String,
+                                                  )
+                                                  .toList(),
+                                              _selectedTenant!,
+                                            );
+                                          } else {
+                                            _showConfirmationDialog(
+                                              context,
+                                              pdfList
+                                                  .asMap()
+                                                  .entries
+                                                  .where(
+                                                    (element) =>
+                                                        pdfList[element
+                                                            .key]['selected'],
+                                                  )
+                                                  .map(
+                                                    (e) =>
+                                                        e.value['filename']
+                                                            as String,
+                                                  )
+                                                  .toList(),
+                                              _selectedTenant!,
+                                            );
+                                          }
+                                        },
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 5,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .primary,
+                                            borderRadius: BorderRadius.circular(
+                                              5.0,
+                                            ),
+                                          ),
+                                          child: const Text('Delete PDFs'),
+                                        ),
+                                      ),
+                              ],
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                    const SizedBox(height: 0),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width - 40,
+                      child: pdfList.isNotEmpty
+                          ? DataTable(
+                              columnSpacing: 0,
+                              dividerThickness: 0.2,
+                              columns: [
+                                if (_isAdmin)
+                                  DataColumn(
+                                    label: Checkbox(
+                                      value: pdfList.every(
+                                        (element) => element['selected'],
+                                      ),
+                                      onChanged: (value) {
+                                        setState(() {
+                                          for (var element in pdfList) {
+                                            element['selected'] = value;
+                                          }
+                                        });
+                                      },
                                     ),
                                   ),
-                                  const SizedBox(
-                                    width: 40,
+                                const DataColumn(
+                                  // columnWidth: FlexColumnWidth(),
+                                  label: Expanded(child: Text('Invoice')),
+                                ),
+                                if (_isAdmin)
+                                  //_isAdmin
+                                  const DataColumn(
+                                    // tooltip: 'Delete PDF',
+                                    label: Text('Delete'),
+                                    headingRowAlignment: MainAxisAlignment.end,
                                   ),
-                                  pdfList.every(
-                                          (element) => !element['selected'])
-                                      ? const SizedBox.shrink()
-                                      : InkWell(
-                                          onTap: () {
-                                            if (_selectedTenant == null ||
-                                                !_ebTenantList.contains(
-                                                    _selectedTenant)) {
-                                              if (kDebugMode) {
-                                                print('tenant does not exist');
-                                              }
-                                              return;
-                                            }
-                                            //check if no pdf is selected
-                                            if (pdfList.every((element) =>
-                                                !element['selected'])) {
-                                              return;
-                                            }
-                                            if (pdfList.every((element) =>
-                                                element['selected'])) {
-                                              _showConfirmationDialog(
-                                                  context,
-                                                  pdfList
-                                                      .map((e) => e['filename']
-                                                          as String)
-                                                      .toList(),
-                                                  _selectedTenant!);
-                                            } else {
-                                              _showConfirmationDialog(
-                                                  context,
-                                                  pdfList
-                                                      .asMap()
-                                                      .entries
-                                                      .where((element) =>
-                                                          pdfList[element.key]
-                                                              ['selected'])
-                                                      .map((e) =>
-                                                          e.value['filename']
-                                                              as String)
-                                                      .toList(),
-                                                  _selectedTenant!);
-                                            }
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 5),
-                                            decoration: BoxDecoration(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .primary,
-                                              borderRadius:
-                                                  BorderRadius.circular(5.0),
-                                            ),
-                                            child: const Text('Delete PDFs'),
-                                          ),
-                                        ),
-                                ],
-                              ))
-                          : const SizedBox.shrink(),
-                      const SizedBox(height: 0),
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width - 40,
-                        child: pdfList.isNotEmpty
-                            ? DataTable(
-                                columnSpacing: 0,
-                                dividerThickness: 0.2,
-                                columns: [
-                                  if (_isAdmin)
-                                    DataColumn(
-                                        label: Checkbox(
-                                            value: pdfList.every((element) =>
-                                                element['selected']),
-                                            onChanged: (value) {
+                                const DataColumn(
+                                  // tooltip: 'Download PDF',
+                                  label: Text('Download'),
+                                  headingRowAlignment: MainAxisAlignment.end,
+                                ),
+                              ],
+                              rows: List.generate(pdfList.length, (index) {
+                                final filename =
+                                    pdfList[index]['filename']?.toString() ??
+                                    '';
+                                return DataRow(
+                                  cells: [
+                                    if (_isAdmin)
+                                      DataCell(
+                                        SizedBox(
+                                          child: Checkbox(
+                                            value: pdfList[index]['selected'],
+                                            onChanged: (bool? value) {
                                               setState(() {
-                                                for (var element in pdfList) {
-                                                  element['selected'] = value;
-                                                }
+                                                pdfList[index]['selected'] =
+                                                    value ?? false; // Update when checkbox is clicked
                                               });
-                                            })),
-                                  const DataColumn(
-                                      // columnWidth: FlexColumnWidth(),
-                                      label: Expanded(
-                                    child: Text('Invoice'),
-                                  )),
-                                  if (_isAdmin)
-                                    //_isAdmin
-                                    const DataColumn(
-                                        // tooltip: 'Delete PDF',
-                                        label: Text('Delete'),
-                                        headingRowAlignment:
-                                            MainAxisAlignment.end),
-                                  const DataColumn(
-                                      // tooltip: 'Download PDF',
-                                      label: Text('Download'),
-                                      headingRowAlignment:
-                                          MainAxisAlignment.end)
-                                ],
-                                rows: List.generate(pdfList.length, (index) {
-                                  final filename =
-                                      pdfList[index]['filename']?.toString() ??
-                                          '';
-                                  return DataRow(
-                                    cells: [
-                                      if (_isAdmin)
-                                        DataCell(
-                                          SizedBox(
-                                            child: Checkbox(
-                                              value: pdfList[index]['selected'],
-                                              onChanged: (bool? value) {
-                                                setState(() {
-                                                  pdfList[index]['selected'] =
-                                                      value ??
-                                                          false; // Update when checkbox is clicked
-                                                });
-                                              },
-                                            ),
+                                            },
                                           ),
                                         ),
-                                      DataCell(SizedBox(
+                                      ),
+                                    DataCell(
+                                      SizedBox(
                                         // width:
                                         //     MediaQuery.of(context).size.width -
                                         //         60 -
@@ -934,10 +961,12 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
                                             ),
                                           ],
                                         ),
-                                      )),
-                                      if (_isAdmin)
-                                        //_isAdmin
-                                        DataCell(Container(
+                                      ),
+                                    ),
+                                    if (_isAdmin)
+                                      //_isAdmin
+                                      DataCell(
+                                        Container(
                                           alignment: Alignment.centerRight,
                                           // width: 40,
                                           child: SizedBox(
@@ -945,20 +974,21 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
                                             child: IconButton(
                                               color: Colors.red,
                                               // hoverColor: Colors.transparent,
-                                              icon: const Icon(
-                                                Icons.delete,
-                                              ),
+                                              icon: const Icon(Icons.delete),
                                               onPressed: () =>
                                                   _showConfirmationDialog(
-                                                      context,
-                                                      [filename],
-                                                      _selectedTenant!),
+                                                    context,
+                                                    [filename],
+                                                    _selectedTenant!,
+                                                  ),
                                               tooltip: 'Delete',
                                               focusColor: Colors.transparent,
                                             ),
                                           ),
-                                        )),
-                                      DataCell(Container(
+                                        ),
+                                      ),
+                                    DataCell(
+                                      Container(
                                         alignment: Alignment.centerRight,
                                         // width: 60,
                                         child: SizedBox(
@@ -968,24 +998,27 @@ class _WgtEbBillTenantState extends State<WgtEbBillTenant> {
                                                 .colorScheme
                                                 .primary,
                                             icon: const Icon(
-                                                Icons.cloud_download),
+                                              Icons.cloud_download,
+                                            ),
                                             onPressed: () => _downloadPdf(
-                                                filename, _selectedTenant!),
+                                              filename,
+                                              _selectedTenant!,
+                                            ),
                                             tooltip: 'Download',
                                           ),
                                         ),
-                                      )),
-                                    ],
-                                  );
-                                }),
-                              )
-                            : _selectedTenant != null
-                                ? const Center(
-                                    child: Text('No Files Found'),
-                                  )
-                                : const SizedBox.shrink(),
-                      ),
-                    ]),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              }),
+                            )
+                          : _selectedTenant != null
+                          ? const Center(child: Text('No Files Found'))
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ),
               ),
             )
           : const SizedBox.shrink(),

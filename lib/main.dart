@@ -26,6 +26,7 @@ import 'package:pag_ems_tp/pg_project_public_front.dart';
 import 'package:buff_helper/pag_helper/page/pg_tech_issue.dart';
 import 'package:pag_ems_tp/user_service/pg_login.dart';
 import 'package:provider/provider.dart';
+
 import 'dart:developer' as dev;
 
 void main() async {
@@ -40,24 +41,29 @@ void main() async {
 
   try {
     await initializeAppConfig();
-  } catch (e) {
-    print('Error initializing app config: $e');
-    runApp(const MaterialApp(
-      home: PgPortalMaint(),
-      debugShowCheckedModeBanner: false,
-    ));
+  } catch (e, stackTrace) {
+    dev.log('Error initializing app config', error: e, stackTrace: stackTrace);
+    runApp(
+      const MaterialApp(
+        home: PgPortalMaint(),
+        debugShowCheckedModeBanner: false,
+      ),
+    );
     return;
   }
 
   if (pagAppConfig.userSvcEnv == DeploymentTeir.unset.name ||
       pagAppConfig.oreSvcEnv == DeploymentTeir.unset.name) {
     dev.log(
-        'UserSvc or OreSvc environment is not set. Please set the environment before running the app.');
+      'UserSvc or OreSvc environment is not set. Please set the environment before running the app.',
+    );
 
-    runApp(const MaterialApp(
-      home: PgPortalMaint(),
-      debugShowCheckedModeBanner: false,
-    ));
+    runApp(
+      const MaterialApp(
+        home: PgPortalMaint(),
+        debugShowCheckedModeBanner: false,
+      ),
+    );
     return;
   }
 
@@ -68,19 +74,23 @@ void main() async {
       dev.log('Portal is under maintenance');
 
       // Show a maintenance page or message
-      runApp(const MaterialApp(
-        home: PgPortalMaint(),
-        debugShowCheckedModeBanner: false,
-      ));
+      runApp(
+        const MaterialApp(
+          home: PgPortalMaint(),
+          debugShowCheckedModeBanner: false,
+        ),
+      );
       return;
     }
   } catch (e) {
     dev.log('Error getting portal status: $e');
 
-    runApp(const MaterialApp(
-      home: PgPortalMaint(),
-      debugShowCheckedModeBanner: false,
-    ));
+    runApp(
+      const MaterialApp(
+        home: PgPortalMaint(),
+        debugShowCheckedModeBanner: false,
+      ),
+    );
     return;
   }
 
@@ -119,12 +129,13 @@ void main() async {
   // }
   await Firebase.initializeApp(
     options: const FirebaseOptions(
-        apiKey: "AIzaSyAjn0_qLuzQUTPTIt1ha5RQkyb4f8aF1ug",
-        authDomain: "energy-at-grid-aaa11.firebaseapp.com",
-        projectId: "energy-at-grid-aaa11",
-        storageBucket: "energy-at-grid-aaa11.firebasestorage.app",
-        messagingSenderId: "7880492032",
-        appId: "1:7880492032:web:b97c51002f63da634604e5"),
+      apiKey: "AIzaSyAjn0_qLuzQUTPTIt1ha5RQkyb4f8aF1ug",
+      authDomain: "energy-at-grid-aaa11.firebaseapp.com",
+      projectId: "energy-at-grid-aaa11",
+      storageBucket: "energy-at-grid-aaa11.firebasestorage.app",
+      messagingSenderId: "7880492032",
+      appId: "1:7880492032:web:b97c51002f63da634604e5",
+    ),
   );
 
   await iniSharedPref();
@@ -135,14 +146,13 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (context) => PagAppProvider()),
         ChangeNotifierProvider(
-            create: (context) => PagThemeProvider(isDark: true)),
+          create: (context) => PagThemeProvider(isDark: true),
+        ),
         ChangeNotifierProvider(
           create: (context) =>
               PagUserProvider(firebaseUser: FirebaseAuth.instance.currentUser),
         ),
-        ChangeNotifierProvider(
-          create: (context) => PagDataProvider(),
-        ),
+        ChangeNotifierProvider(create: (context) => PagDataProvider()),
       ],
       child: MainApp(
         appName,
@@ -285,7 +295,8 @@ final GoRouter _router = GoRouter(
         Provider.of<PagAppProvider>(context, listen: false).prCur =
             PagPageRoute.consoleHomeDashboard;
         return const AppContextBoard(
-            pageRoute: PagPageRoute.consoleHomeDashboard);
+          pageRoute: PagPageRoute.consoleHomeDashboard,
+        );
       },
     ),
     GoRoute(
@@ -305,21 +316,25 @@ final GoRouter _router = GoRouter(
       },
     ),
     GoRoute(
-        path: getRoute(PagPageRoute.forgotPassword),
-        builder: (BuildContext context, GoRouterState state) {
-          return PgForgotPassword(appConfig: pagAppConfig);
-        }),
+      path: getRoute(PagPageRoute.forgotPassword),
+      builder: (BuildContext context, GoRouterState state) {
+        return PgForgotPassword(appConfig: pagAppConfig);
+      },
+    ),
     GoRoute(
-        path: getRoute(PagPageRoute.resetPassword),
-        builder: (BuildContext context, GoRouterState state) {
-          // return ForgotPassword();
-          return PgResetPassword(
-            appConfig: pagAppConfig,
-            token: state.uri.queryParameters['token'],
-            loggedInUser: Provider.of<PagUserProvider>(context, listen: false)
-                .currentUser,
-          );
-        }),
+      path: getRoute(PagPageRoute.resetPassword),
+      builder: (BuildContext context, GoRouterState state) {
+        // return ForgotPassword();
+        return PgResetPassword(
+          appConfig: pagAppConfig,
+          token: state.uri.queryParameters['token'],
+          loggedInUser: Provider.of<PagUserProvider>(
+            context,
+            listen: false,
+          ).currentUser,
+        );
+      },
+    ),
   ],
   //   ),
   // ],
