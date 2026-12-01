@@ -68,12 +68,10 @@ packages:
   buff_helper:
     dependency: "direct main"
     description:
-      path: "."
-      ref: HEAD
-      resolved-ref: "51c5c435b7f19895fdccf30f36301f0a8946678e"
-      url: "https://github.com/pabu500/pkg_pabuff_helper.git"
-    source: git
-    version: "2.24.12"
+      path: "../../_pkg_pabuff_helper"
+      relative: true
+    source: path
+    version: "2.24.13"
   calendar_date_picker2:
     dependency: transitive
     description:
