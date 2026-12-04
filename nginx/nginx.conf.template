@@ -5,6 +5,10 @@ server {
 
     root /usr/share/nginx/html;
 
+    # HSTS (CSA IHP / CTM). Repeated in every location that has its own
+    # add_header, because nginx doesn't inherit add_header into those blocks.
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
     # Prevent caching of Flutter entry files
     location = /index.html {
         expires off;
@@ -12,6 +16,7 @@ server {
         add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate";
         add_header Pragma "no-cache";
         add_header Expires "0";
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     }
     location = /main.dart.js {
         expires off;
@@ -19,6 +24,7 @@ server {
         add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate";
         add_header Pragma "no-cache";
         add_header Expires "0";
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     }
     location = /flutter_bootstrap.js {
         expires off;
@@ -26,6 +32,7 @@ server {
         add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate";
         add_header Pragma "no-cache";
         add_header Expires "0";
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     }
     location = /flutter_service_worker.js {
         expires off;
@@ -33,6 +40,7 @@ server {
         add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate";
         add_header Pragma "no-cache";
         add_header Expires "0";
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
     }
     ## Prevent caching of Flutter entry files
 
