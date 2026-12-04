@@ -606,7 +606,8 @@ class _AppContextBoardState extends State<AppContextBoard>
                         // and theme color of the menu will update when theme changes
                         return ListTile(
                           leading: Icon(
-                            Symbols.reset_focus,
+                            // A static Sharp glyph lets Flutter subset this bundled font.
+                            Symbols.reset_focus_sharp,
                             color: Theme.of(context)
                                 .colorScheme
                                 .onSurface
