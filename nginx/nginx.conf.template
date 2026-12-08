@@ -1,3 +1,14 @@
+# The ECS task supplies the collector URL. Omit both headers when it is unset.
+map "${CSP_REPORT_URL}" $pag_csp_reporting_endpoints {
+    "" "";
+    default 'pag-ems-tp-csp="${CSP_REPORT_URL}"';
+}
+
+map $pag_csp_reporting_endpoints $pag_csp_report_only {
+    "" "";
+    default "script-src 'self' 'wasm-unsafe-eval'; base-uri 'self'; object-src 'none'; report-to pag-ems-tp-csp;";
+}
+
 server {
     listen 8868;
     listen [::]:8868;
@@ -17,6 +28,8 @@ server {
         add_header Pragma "no-cache";
         add_header Expires "0";
         add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header Reporting-Endpoints $pag_csp_reporting_endpoints always;
+        add_header Content-Security-Policy-Report-Only $pag_csp_report_only always;
     }
     location = /main.dart.js {
         expires off;

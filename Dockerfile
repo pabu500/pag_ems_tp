@@ -57,7 +57,7 @@ COPY --from=builder /app/build/web /usr/share/nginx/html
 COPY ./nginx/nginx.conf.template /etc/nginx/conf.d/default.conf.template
 
 # Substitute environment variables in nginx config template
-CMD envsubst '$ORE_SVC_TARGET_TIER $USER_SVC_TARGET_TIER $MY_ENV' \
+CMD envsubst '$ORE_SVC_TARGET_TIER $USER_SVC_TARGET_TIER $MY_ENV $CSP_REPORT_URL' \
     < /etc/nginx/conf.d/default.conf.template \
     > /etc/nginx/conf.d/default.conf && \
 # Start nginx in foreground
