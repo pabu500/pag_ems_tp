@@ -70,7 +70,7 @@ packages:
     description:
       path: "."
       ref: HEAD
-      resolved-ref: cf45ded485a6126e371ac3d6e21201ee30557994
+      resolved-ref: a7fc99e8c2235b2e3d91c317bdc68f6e5e16565e
       url: "https://github.com/pabu500/pkg_pabuff_helper.git"
     source: git
     version: "2.24.13"
