@@ -69,8 +69,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: HEAD
-      resolved-ref: a7fc99e8c2235b2e3d91c317bdc68f6e5e16565e
+      ref: "6f9c3147f6434156a4e8f31516f0c38933ba686c"
+      resolved-ref: "6f9c3147f6434156a4e8f31516f0c38933ba686c"
       url: "https://github.com/pabu500/pkg_pabuff_helper.git"
     source: git
     version: "2.24.13"

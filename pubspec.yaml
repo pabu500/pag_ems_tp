@@ -27,6 +27,7 @@ dependencies:
     # path: ../_pkg_pabuff_helper
     git:
       url: https://github.com/pabu500/pkg_pabuff_helper.git
+      ref: 6f9c3147f6434156a4e8f31516f0c38933ba686c
 
 dev_dependencies:
   flutter_test:
